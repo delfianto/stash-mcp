@@ -5,6 +5,7 @@ pkgdesc='Model Context Protocol server for Stash'
 arch=('x86_64')
 url='https://github.com/delfianto/stash-mcp'
 license=('MIT')
+groups=('tc')
 depends=('glibc' 'libgcc' 'ca-certificates')
 provides=("stash-mcp-bin=$pkgver-$pkgrel")
 conflicts=('stash-mcp-bin')

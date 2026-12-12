@@ -4,6 +4,7 @@ pkgbase = stash-mcp
 	pkgrel = 2
 	url = https://github.com/delfianto/stash-mcp
 	arch = x86_64
+	groups = tc
 	license = MIT
 	depends = glibc
 	depends = libgcc
