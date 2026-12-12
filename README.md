@@ -145,7 +145,7 @@ makepkg -si
 
 ### Build and install with `just`
 
-Source builds require Rust 1.100.0 or later.
+Source builds require Rust 1.100.1 or later.
 
 ```bash
 # clone and install to ~/.local/bin in one shot
