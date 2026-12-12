@@ -1,19 +1,25 @@
 pkgname=stash-mcp
 pkgver=0.2.1
-pkgrel=2
+pkgrel=1
 pkgdesc='Model Context Protocol server for Stash'
 arch=('x86_64')
 url='https://github.com/delfianto/stash-mcp'
 license=('MIT')
 groups=('tc')
 depends=('glibc' 'libgcc' 'ca-certificates')
+makedepends=('cargo')
 options=('!strip' '!debug')
-_archive="stash-mcp-v$pkgver-linux-x86_64"
-source=("$url/releases/download/v$pkgver/$_archive.tar.gz")
-sha256sums=('9cbf8f22f8f023793bc986623a3f226ce5d405ebab43740c65f90d2daa71457b')
+source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
+sha256sums=('19aa7c6f4d7df3e7c6ac633b0531219707fcbf4dc73221d8b39995bd702a19bc')
+
+build() {
+    cd "$srcdir/$pkgname-$pkgver"
+    unset CFLAGS CXXFLAGS LDFLAGS RUSTFLAGS
+    cargo build --release --locked
+}
 
 package() {
-    cd "$srcdir/$_archive"
-    install -Dm0755 stash-mcp "$pkgdir/usr/bin/stash-mcp"
+    cd "$srcdir/$pkgname-$pkgver"
+    install -Dm0755 target/release/stash-mcp "$pkgdir/usr/bin/stash-mcp"
     install -Dm0644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

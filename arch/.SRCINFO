@@ -1,17 +1,18 @@
 pkgbase = stash-mcp
 	pkgdesc = Model Context Protocol server for Stash
 	pkgver = 0.2.1
-	pkgrel = 2
+	pkgrel = 1
 	url = https://github.com/delfianto/stash-mcp
 	arch = x86_64
 	groups = tc
 	license = MIT
+	makedepends = cargo
 	depends = glibc
 	depends = libgcc
 	depends = ca-certificates
 	options = !strip
 	options = !debug
-	source = https://github.com/delfianto/stash-mcp/releases/download/v0.2.1/stash-mcp-v0.2.1-linux-x86_64.tar.gz
-	sha256sums = 9cbf8f22f8f023793bc986623a3f226ce5d405ebab43740c65f90d2daa71457b
+	source = https://github.com/delfianto/stash-mcp/releases/download/v0.2.1/stash-mcp-0.2.1.tar.gz
+	sha256sums = 19aa7c6f4d7df3e7c6ac633b0531219707fcbf4dc73221d8b39995bd702a19bc
 
 pkgname = stash-mcp
