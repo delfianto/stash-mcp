@@ -9,10 +9,14 @@ groups=('tc')
 depends=('glibc' 'libgcc' 'ca-certificates')
 makedepends=('cargo')
 options=('!strip' '!debug')
+PKGDEST="$startdir/pkg"
+SRCDEST="$startdir/src"
+BUILDDIR="$startdir/src/build"
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
 sha256sums=('19aa7c6f4d7df3e7c6ac633b0531219707fcbf4dc73221d8b39995bd702a19bc')
 
 build() {
+    mkdir -p "$startdir/pkg"
     cd "$srcdir/$pkgname-$pkgver"
     unset CFLAGS CXXFLAGS LDFLAGS RUSTFLAGS
     cargo build --release --locked
